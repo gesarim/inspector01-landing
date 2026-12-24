@@ -721,26 +721,12 @@ article p {
 .tools p {
   max-width: 31em;
 }
-.placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 1em;
-  color: #676767;
-  letter-spacing: -0.02em;
-  text-align: center;
-}
-.placeholder .icon {
-  stroke-width: 1.15;
-  width: clamp(38px, 4vw, 80px);
-  height: auto;
-  opacity: 0.72;
-}
 .guide-copy {
   padding: 3vw 0 3vw 1vw;
 }
 .accordion {
+  overflow-anchor: none;
+  height: var(--accordion-height, auto);
   margin-top: 5vw;
   max-width: 96%;
 }
@@ -785,25 +771,6 @@ article p {
 }
 .step:has([aria-expanded='true']) .answer {
   grid-template-rows: 1fr;
-}
-.slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transform: translateY(4%);
-  transition: 0.5s var(--ease);
-  visibility: hidden;
-}
-.slide.active {
-  opacity: 1;
-  transform: none;
-  visibility: visible;
-}
-.slide .placeholder {
-  height: 55%;
-  padding: 8%;
-  background: linear-gradient(white, #f1f1f1);
-  font-size: clamp(16px, 1.45vw, 28px);
 }
 .timing {
   position: relative;

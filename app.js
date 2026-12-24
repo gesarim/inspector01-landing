@@ -47,18 +47,29 @@ for (const dialog of document.querySelectorAll('dialog')) {
   });
 }
 
-const steps = document.querySelectorAll('.step button');
-const slides = document.querySelectorAll('.guide-window .slide');
-steps.forEach((button, index) => {
+const accordion = document.querySelector('.accordion');
+const steps = accordion.querySelectorAll('.step button');
+for (const button of steps) {
   button.addEventListener('click', () => {
     const opening = button.getAttribute('aria-expanded') === 'false';
-    steps.forEach((other, number) => {
-      const current = number === index && opening;
-      other.setAttribute('aria-expanded', String(current));
-      slides[number].classList.toggle('active', opening ? current : number === 0);
-    });
+    for (const step of steps) {
+      step.setAttribute('aria-expanded', String(opening && step === button));
+    }
   });
+}
+
+// Резервируем место для одного раскрытого ответа при любом переносе строк.
+const headings = [...accordion.querySelectorAll('h3')];
+const answers = [...accordion.querySelectorAll('.answer p')];
+const measureAccordion = new ResizeObserver(() => {
+  const rowsHeight = headings.reduce((sum, heading) => {
+    const border = parseFloat(getComputedStyle(heading.parentElement).borderBottomWidth);
+    return sum + heading.getBoundingClientRect().height + border;
+  }, 0);
+  const answerHeight = Math.max(...answers.map((answer) => answer.getBoundingClientRect().height));
+  accordion.style.setProperty('--accordion-height', Math.ceil(rowsHeight + answerHeight) + 'px');
 });
+for (const element of [...headings, ...answers]) measureAccordion.observe(element);
 
 const track = document.querySelector('.track');
 const previous = document.querySelector('.previous');
