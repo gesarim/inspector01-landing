@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#e4e4e4" />
+    <meta name="theme-color" content="#ededed" />
     <title>Инспектор 01 — учёт огнетушителей в телефоне</title>
     <meta
       name="description"
@@ -18,11 +18,11 @@
       crossorigin
     />
     <link rel="preload" href="assets/sky.webp" as="image" />
-    <link rel="stylesheet" href="style.css?v=3" />
+    <link rel="stylesheet" href="style.css?v=4" />
     <script>
       document.documentElement.classList.add('js');
     </script>
-    <script defer src="app.js?v=3"></script>
+    <script defer src="app.js?v=4"></script>
   </head>
   <body id="top">
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -231,6 +231,20 @@
         </div>
       </div>
     </section>
+    <nav class="mini" aria-label="Разделы страницы" inert>
+      <a href="#top" class="mini-logo" aria-label="В начало страницы"
+        ><img src="assets/logo.webp" alt="" width="28" height="28"
+      /></a>
+      <span class="selection" aria-hidden="true"></span>
+      <a href="#overview">Обзор</a>
+      <a href="#features"><span class="long">Возможности</span><span class="short">Учёт</span></a>
+      <a href="#qr">QR<span class="long">-коды</span></a>
+      <a href="#guide"><span class="long">Как это работает</span><span class="short">Проверки</span></a>
+      <a href="#questions">Вопросы</a>
+      <button type="button" aria-label="База знаний" title="База знаний" data-open="knowledge">
+        <svg class="icon" aria-hidden="true"><use href="#book-open" /></svg>
+      </button>
+    </nav>
     <main>
       <section class="intro wrap" id="about" data-show>
         <div class="halo" aria-hidden="true" data-show>
@@ -256,7 +270,7 @@
           >
         </h2>
       </section>
-      <section class="film" aria-label="Инспектор 01 в движении">
+      <section id="overview" class="film" aria-label="Инспектор 01 в движении">
         <div class="cinema">
           <div class="player">
             <video
@@ -355,6 +369,10 @@
         </div>
       </section>
       <section class="wrap block" id="tools" aria-label="Возможности приложения">
+        <h2 data-show>
+          <span class="line"><span style="--i: 0">От осмотра до отчёта</span></span>
+          <span class="line"><span style="--i: 1">всё в телефоне</span></span>
+        </h2>
         <div class="tools">
           <article data-show style="--i: 0">
             <div
@@ -380,6 +398,32 @@
             <h3>Отчёты в PDF</h3>
             <p>Скачайте отчёт на телефон, чтобы показать его инспектору или распечатать.</p>
           </article>
+        </div>
+      </section>
+      <section class="split wrap" id="qr" data-show>
+        <div class="label-photo rise">
+          <img
+            src="assets/qr-label.webp"
+            alt="Этикетка с QR-кодом на огнетушителе № 012"
+            width="1536"
+            height="1024"
+            loading="lazy"
+          />
+          <span aria-hidden="true"></span>
+        </div>
+        <div class="qr-copy">
+          <h2>
+            <span class="line"><span style="--i: 0">Сканируйте QR-код</span></span>
+            <span class="line"><span style="--i: 1">на огнетушителе</span></span>
+          </h2>
+          <p class="rise">
+            Во время проверки наведите камеру на этикетку. Приложение откроет карточку нужного огнетушителя, и
+            вы сможете сразу внести результат осмотра.
+          </p>
+          <p class="rise" style="--i: 1">
+            <svg class="icon" aria-hidden="true"><use href="#printer" /></svg>Этикетки можно скачать в PDF и
+            распечатать для всего объекта сразу.
+          </p>
         </div>
       </section>
       <section class="split wrap" id="guide" data-show>
@@ -646,6 +690,11 @@
             <a href="#features">Возможности</a><a href="#guide">Как это работает</a
             ><button data-open="knowledge">База знаний</button><a href="#questions">Частые вопросы</a>
           </nav>
+          <nav aria-label="Документы и поддержка">
+            <button data-open="privacy">Политика конфиденциальности</button>
+            <button data-open="terms">Пользовательское соглашение</button>
+            <button data-open="support">Техническая поддержка</button>
+          </nav>
           <div>
             <button class="pill watch" data-open="demo">
               <svg class="icon" aria-hidden="true"><use href="#play" /></svg>Смотреть демо</button
@@ -654,8 +703,33 @@
             </button>
           </div>
         </div>
+        <small class="copyright">© <time>2026</time> ООО «АПТВ»</small>
       </div>
     </footer>
+    <dialog id="privacy" class="info" aria-labelledby="privacy-title">
+      <button class="round close" aria-label="Закрыть" data-close>
+        <svg class="icon" aria-hidden="true"><use href="#x" /></svg>
+      </button>
+      <h2 id="privacy-title">Политика конфиденциальности</h2>
+      <p>Документ появится здесь перед запуском приложения.</p>
+      <button class="pill" data-close>Закрыть</button>
+    </dialog>
+    <dialog id="terms" class="info" aria-labelledby="terms-title">
+      <button class="round close" aria-label="Закрыть" data-close>
+        <svg class="icon" aria-hidden="true"><use href="#x" /></svg>
+      </button>
+      <h2 id="terms-title">Пользовательское соглашение</h2>
+      <p>Документ появится здесь перед запуском приложения.</p>
+      <button class="pill" data-close>Закрыть</button>
+    </dialog>
+    <dialog id="support" class="info" aria-labelledby="support-title">
+      <button class="round close" aria-label="Закрыть" data-close>
+        <svg class="icon" aria-hidden="true"><use href="#x" /></svg>
+      </button>
+      <h2 id="support-title">Техническая поддержка</h2>
+      <p>Контакты поддержки появятся к запуску приложения. Пока можно посмотреть ответы на частые вопросы.</p>
+      <a class="pill" href="#questions" data-close>Частые вопросы</a>
+    </dialog>
     <dialog id="demo" class="info">
       <button class="round close" aria-label="Закрыть" data-close>
         <svg class="icon" aria-hidden="true"><use href="#x" /></svg></button

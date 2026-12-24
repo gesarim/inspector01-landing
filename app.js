@@ -3,12 +3,51 @@ const links = {
   demo: '',
   access: '',
   knowledge: '',
+  privacy: '',
+  terms: '',
+  support: '',
 };
+
+document.querySelector('.copyright time').textContent = new Date().getFullYear();
 
 const hero = document.querySelector('.hero');
 const header = document.querySelector('header');
 const menu = header.querySelector('.toggle');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+const miniMenu = document.querySelector('.mini');
+const tabs = [...miniMenu.querySelectorAll('a:not(.mini-logo)')];
+const sections = tabs.map((tab) => document.querySelector(tab.hash));
+const finalSection = document.querySelector('.final');
+let currentTab;
+
+function positionSelection() {
+  if (!currentTab) return;
+  miniMenu.style.setProperty('--tab-left', currentTab.offsetLeft + 'px');
+  miniMenu.style.setProperty('--tab-width', currentTab.offsetWidth + 'px');
+}
+
+function updateMiniMenu() {
+  const marker = innerHeight * 0.35;
+  const visible =
+    sections[0].getBoundingClientRect().top <= marker &&
+    finalSection.getBoundingClientRect().top > innerHeight * 0.16;
+  if (visible !== miniMenu.classList.contains('visible')) {
+    miniMenu.inert = !visible;
+    miniMenu.classList.toggle('visible', visible);
+  }
+  if (!visible) return;
+  const index = sections.findLastIndex((section) => section.getBoundingClientRect().top <= marker);
+  const tab = tabs[index];
+  if (tab === currentTab) return;
+  currentTab?.removeAttribute('aria-current');
+  currentTab = tab;
+  tab.setAttribute('aria-current', 'location');
+  positionSelection();
+}
+
+const measureTabs = new ResizeObserver(positionSelection);
+tabs.forEach((tab) => measureTabs.observe(tab));
 
 function setMenu(open) {
   header.classList.toggle('menu-open', open);
@@ -72,6 +111,25 @@ const measureAccordion = new ResizeObserver(() => {
 for (const element of [...headings, ...answers]) measureAccordion.observe(element);
 
 const track = document.querySelector('.track');
+// Игнорируем небольшое боковое отклонение трекпада при вертикальной прокрутке.
+track.addEventListener(
+  'wheel',
+  (event) => {
+    if (
+      event.ctrlKey ||
+      event.shiftKey ||
+      !event.cancelable ||
+      event.deltaX === 0 ||
+      Math.abs(event.deltaX) >= Math.abs(event.deltaY)
+    )
+      return;
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+    window.scrollBy({ top: event.deltaY * unit, behavior: 'instant' });
+  },
+  { passive: false },
+);
+
 const previous = document.querySelector('.previous');
 const next = document.querySelector('.next');
 function updateControls() {
@@ -188,6 +246,7 @@ function renderScroll() {
   if (hero.inert === visible) hero.inert = !visible;
   if (visible && !hero.classList.contains('live')) hero.classList.add('live');
   if (top < -innerHeight * 0.55) hero.classList.remove('live');
+  updateMiniMenu();
   updateFilm();
   if (reducedMotion.matches) return;
   if (visible) {
