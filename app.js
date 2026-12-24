@@ -16,8 +16,10 @@ const menu = header.querySelector('.toggle');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const miniMenu = document.querySelector('.mini');
-const tabs = [...miniMenu.querySelectorAll('a:not(.mini-logo)')];
-const sections = tabs.map((tab) => document.querySelector(tab.hash));
+const tabs = [...miniMenu.querySelectorAll('#mini-links a, #mini-links button')];
+const sectionToggle = miniMenu.querySelector('.section-toggle');
+const sectionLabel = sectionToggle.querySelector('span');
+const sections = ['#overview', '#guide', '#questions'].map((selector) => document.querySelector(selector));
 const finalSection = document.querySelector('.final');
 let currentTab;
 
@@ -33,6 +35,7 @@ function updateMiniMenu() {
     sections[0].getBoundingClientRect().top <= marker &&
     finalSection.getBoundingClientRect().top > innerHeight * 0.16;
   if (visible !== miniMenu.classList.contains('visible')) {
+    if (!visible) sectionToggle.setAttribute('aria-expanded', 'false');
     miniMenu.inert = !visible;
     miniMenu.classList.toggle('visible', visible);
   }
@@ -42,10 +45,17 @@ function updateMiniMenu() {
   if (tab === currentTab) return;
   currentTab?.removeAttribute('aria-current');
   currentTab = tab;
+  sectionLabel.textContent = tab.textContent;
   tab.setAttribute('aria-current', 'location');
   positionSelection();
 }
 
+sectionToggle.addEventListener('click', () => {
+  sectionToggle.setAttribute('aria-expanded', String(sectionToggle.getAttribute('aria-expanded') !== 'true'));
+});
+miniMenu.addEventListener('focusout', (event) => {
+  if (!miniMenu.contains(event.relatedTarget)) sectionToggle.setAttribute('aria-expanded', 'false');
+});
 const measureTabs = new ResizeObserver(positionSelection);
 tabs.forEach((tab) => measureTabs.observe(tab));
 
@@ -57,8 +67,13 @@ function setMenu(open) {
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
 document.addEventListener('click', (event) => {
   if (!menu.contains(event.target)) setMenu(false);
+  if (!sectionToggle.contains(event.target)) sectionToggle.setAttribute('aria-expanded', 'false');
 });
 document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && sectionToggle.getAttribute('aria-expanded') === 'true') {
+    sectionToggle.setAttribute('aria-expanded', 'false');
+    sectionToggle.focus();
+  }
   if (event.key === 'Escape' && header.classList.contains('menu-open')) {
     setMenu(false);
     menu.focus();
@@ -236,7 +251,7 @@ function updateFilm() {
 }
 document.addEventListener('visibilitychange', updateFilm);
 
-const panels = [...document.querySelectorAll('.window, .final')];
+const panels = [...document.querySelectorAll('.window, .journal-scene, .final')];
 const main = document.querySelector('main');
 let frame = 0;
 function renderScroll() {

@@ -18,11 +18,11 @@
       crossorigin
     />
     <link rel="preload" href="assets/sky.webp" as="image" />
-    <link rel="stylesheet" href="style.css?v=5" />
+    <link rel="stylesheet" href="style.css?v=7" />
     <script>
       document.documentElement.classList.add('js');
     </script>
-    <script defer src="app.js?v=4"></script>
+    <script defer src="app.js?v=6"></script>
   </head>
   <body id="top">
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -235,14 +235,18 @@
       <a href="#top" class="mini-logo" aria-label="В начало страницы"
         ><img src="assets/logo.webp" alt="" width="28" height="28"
       /></a>
-      <span class="selection" aria-hidden="true"></span>
-      <a href="#overview">Обзор</a>
-      <a href="#features"><span class="long">Возможности</span><span class="short">Учёт</span></a>
-      <a href="#qr">QR<span class="long">-коды</span></a>
-      <a href="#guide"><span class="long">Как это работает</span><span class="short">Проверки</span></a>
-      <a href="#questions">Вопросы</a>
-      <button type="button" aria-label="База знаний" title="База знаний" data-open="knowledge">
-        <svg class="icon" aria-hidden="true"><use href="#book-open" /></svg>
+      <button class="section-toggle" type="button" aria-controls="mini-links" aria-expanded="false">
+        <span>Возможности</span>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      <div id="mini-links">
+        <span class="selection" aria-hidden="true"></span>
+        <a href="#features">Возможности</a>
+        <a href="#guide">Как это работает</a>
+        <button data-open="knowledge">База знаний</button>
+      </div>
+      <button class="pill watch" data-open="demo">
+        <svg class="icon" aria-hidden="true"><use href="#play" /></svg>Смотреть демо
       </button>
     </nav>
     <main>
@@ -400,30 +404,57 @@
           </article>
         </div>
       </section>
-      <section class="split wrap" id="qr" data-show>
-        <div class="label-photo rise">
-          <img
-            src="assets/qr-label.webp"
-            alt="Этикетка с QR-кодом на огнетушителе № 012"
-            width="1536"
-            height="1024"
-            loading="lazy"
-          />
-          <span aria-hidden="true"></span>
-        </div>
-        <div class="qr-copy">
-          <h2>
-            <span class="line"><span style="--i: 0">Сканируйте QR-код</span></span>
-            <span class="line"><span style="--i: 1">на огнетушителе</span></span>
+      <section id="journal" aria-labelledby="journal-title" data-show>
+        <div class="journal-copy">
+          <h2 id="journal-title">
+            <span class="line"><span style="--i: 0">Замените</span></span>
+            <span class="line"><span style="--i: 1">бумажный журнал</span></span>
+            <span class="line"
+              ><span style="--i: 2">на <em>электронный</em></span></span
+            >
           </h2>
-          <p class="rise">
-            Во время проверки наведите камеру на этикетку. Приложение откроет карточку нужного огнетушителя, и
-            вы сможете сразу внести результат осмотра.
+          <p class="rise" style="--i: 3">
+            Вносите результаты осмотра с телефона прямо во время обхода. В журнале сохраняются даты проверок и
+            замечания по каждому огнетушителю.
           </p>
-          <p class="rise" style="--i: 1">
-            <svg class="icon" aria-hidden="true"><use href="#printer" /></svg>Этикетки можно скачать в PDF и
-            распечатать для всего объекта сразу.
-          </p>
+        </div>
+        <div class="journal-scene" aria-hidden="true">
+          <img class="ledger" src="assets/journal.webp" width="1672" height="941" loading="lazy" alt="" />
+          <div class="journal-phone" data-show>
+            <div class="device">
+              <img
+                class="home"
+                src="assets/home.webp"
+                width="786"
+                height="1704"
+                alt="Главная приложения. Два объекта, 80 огнетушителей и список проверок."
+              />
+              <div class="status" aria-hidden="true">
+                <b>9:41</b><i></i
+                ><svg viewBox="0 0 52 13" fill="currentColor">
+                  <path d="M0 11V8h3v3zm4 0V6h3v5zm4 0V4h3v7zm4 0V2h3v9z" />
+                  <path
+                    d="M19 5Q25 0 31 5M21 7.5Q25 4 29 7.5M23 10Q25 8 27 10"
+                    stroke="currentColor"
+                    fill="none"
+                    stroke-width="1.8"
+                  />
+                  <rect
+                    x="35"
+                    y="2.5"
+                    width="15"
+                    height="8"
+                    rx="2"
+                    fill="none"
+                    stroke="currentColor"
+                    opacity=".65"
+                  />
+                  <rect x="36.5" y="4" width="12" height="5" rx="1" />
+                  <path d="M51 5v3" stroke="currentColor" />
+                </svg>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
       <section class="split wrap" id="guide" data-show>
