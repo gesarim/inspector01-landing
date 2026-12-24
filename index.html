@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#c1e6fd" />
+    <meta name="theme-color" content="#e4e4e4" />
     <title>Инспектор 01 — учёт огнетушителей в телефоне</title>
     <meta
       name="description"
@@ -18,11 +18,11 @@
       crossorigin
     />
     <link rel="preload" href="assets/sky.webp" as="image" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
     <script>
       document.documentElement.classList.add('js');
     </script>
-    <script defer src="app.js"></script>
+    <script defer src="app.js?v=2"></script>
   </head>
   <body id="top">
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -93,12 +93,6 @@
         />
         <path d="M4 2C2.8 3.7 2 5.7 2 8" />
       </symbol>
-      <symbol id="refresh-cw" viewBox="0 0 24 24">
-        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-        <path d="M21 3v5h-5" />
-        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-        <path d="M8 16H3v5" />
-      </symbol>
       <symbol id="file-down" viewBox="0 0 24 24">
         <path
           d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
@@ -154,7 +148,7 @@
     <section class="hero sky" aria-label="Инспектор 01">
       <header class="wrap">
         <a class="brand" href="#top"
-          ><img src="assets/logo.webp" alt="" width="44" height="44" />Инспектор 01</a
+          ><img src="assets/logo.webp" alt="" width="32" height="32" />Инспектор 01</a
         >
         <nav id="nav" aria-label="Главное меню">
           <a href="#features">Возможности</a><a href="#guide">Как это работает</a
@@ -252,16 +246,50 @@
     </section>
     <main>
       <section class="intro wrap" id="about" data-show>
-        <div class="halo" aria-hidden="true"></div>
+        <div class="halo" aria-hidden="true" data-show>
+          <span></span><span></span><span></span>
+          <svg viewBox="0 0 56 56" fill="none">
+            <path
+              d="M12 29 L23 40 L45 17"
+              pathLength="1"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
         <h2>
-          <span class="line"><span style="--i: 0">К визиту инспектора всё под рукой.</span></span>
+          <span class="line"><span style="--i: 0">К визиту инспектора всё под рукой</span></span>
           <span class="line"
-            ><span style="--i: 1">Откройте на телефоне <em>историю проверок</em></span></span
+            ><span style="--i: 1">В телефоне — <em>история проверок</em></span></span
           >
           <span class="line"
-            ><span style="--i: 2"><em>каждого огнетушителя.</em></span></span
+            ><span style="--i: 2"><em>каждого огнетушителя</em></span></span
           >
         </h2>
+      </section>
+      <section class="film" aria-label="Инспектор 01 в движении">
+        <div class="cinema">
+          <div class="player">
+            <video
+              muted
+              playsinline
+              loop
+              preload="metadata"
+              aria-label="Главный экран приложения Инспектор 01"
+            >
+              <source src="assets/intro-mobile.mp4" media="(orientation: portrait)" type="video/mp4" />
+              <source src="assets/intro.mp4" type="video/mp4" />
+            </video>
+            <button type="button" class="playback round" aria-label="Воспроизвести видео">
+              <svg class="icon" aria-hidden="true"><use href="#play" /></svg>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M8 5v14M16 5v14" stroke-width="4" />
+              </svg>
+            </button>
+          </div>
+        </div>
       </section>
       <section id="features" class="wrap split" data-show>
         <div class="window sky" data-show>
@@ -308,28 +336,28 @@
             Ведите учёт по каждому адресу отдельно. На главном экране сразу видно, где нужна ваша помощь.
           </p>
           <div class="features">
-            <article class="rise" style="--i: 1">
+            <article style="--i: 1">
               <i
                 ><svg class="icon" aria-hidden="true"><use href="#building-2" /></svg
               ></i>
               <h3>Все объекты</h3>
               <p>Переключайтесь между офисом, складом и магазином.</p>
             </article>
-            <article class="rise" style="--i: 2">
+            <article style="--i: 2">
               <i
                 ><svg class="icon" aria-hidden="true"><use href="#fire-extinguisher" /></svg
               ></i>
               <h3>Огнетушители</h3>
               <p>Смотрите, сколько огнетушителей на каждом объекте.</p>
             </article>
-            <article class="rise" style="--i: 3">
+            <article style="--i: 3">
               <i
                 ><svg class="icon" aria-hidden="true"><use href="#circle-check" /></svg
               ></i>
               <h3>Статус объекта</h3>
               <p>Сразу видно, где всё в порядке, а где есть замечания.</p>
             </article>
-            <article class="rise" style="--i: 4">
+            <article style="--i: 4">
               <i
                 ><svg class="icon" aria-hidden="true"><use href="#history" /></svg
               ></i>
@@ -339,41 +367,29 @@
           </div>
         </div>
       </section>
-      <section class="wrap block" id="tools">
-        <h2 data-show>
-          <span class="line"><span style="--i: 0">От осмотра до отчёта —</span></span>
-          <span class="line"><span style="--i: 1">всё в телефоне</span></span>
-        </h2>
+      <section class="wrap block" id="tools" aria-label="Возможности приложения">
         <div class="tools">
           <article data-show style="--i: 0">
-            <div class="placeholder" aria-label="Заглушка для экрана «Результат осмотра»">
-              <svg class="icon" aria-hidden="true"><use href="#clipboard-check" /></svg
-              ><span>Результат осмотра</span>
-            </div>
+            <div
+              class="widget"
+              role="img"
+              aria-label="Ежегодная проверка в цехе № 2, кнопка «Начать проверку»"
+            ></div>
             <h3>Проверки онлайн</h3>
             <p>Осмотрите огнетушитель на месте и сразу внесите результат в приложение.</p>
           </article>
           <article data-show style="--i: 1">
-            <div class="placeholder" aria-label="Заглушка для экрана «Предстоящая проверка»">
-              <svg class="icon" aria-hidden="true"><use href="#bell-ring" /></svg
-              ><span>Предстоящая проверка</span>
-            </div>
+            <div class="widget" role="img" aria-label="Завтра проверка в цехе № 2 в 09:30"></div>
             <h3>Напоминания о проверках</h3>
             <p>Получайте уведомления заранее, чтобы успеть запланировать осмотр.</p>
           </article>
           <article data-show style="--i: 0">
-            <div class="placeholder" aria-label="Заглушка для экрана «Уведомление о замене»">
-              <svg class="icon" aria-hidden="true"><use href="#refresh-cw" /></svg
-              ><span>Уведомление о замене</span>
-            </div>
+            <div class="widget" role="img" aria-label="Пора заменить огнетушитель № 23"></div>
             <h3>Замена огнетушителей</h3>
             <p>Приложение подскажет, какие огнетушители пора заменить и на каком объекте.</p>
           </article>
           <article data-show style="--i: 1">
-            <div class="placeholder" aria-label="Заглушка для экрана «Отчёт по объекту»">
-              <svg class="icon" aria-hidden="true"><use href="#file-down" /></svg
-              ><span>Отчёт по объекту</span>
-            </div>
+            <div class="widget" role="img" aria-label="Отчёт по объекту «Цех № 2», PDF для скачивания"></div>
             <h3>Отчёты в PDF</h3>
             <p>Скачайте отчёт на телефон, чтобы показать его инспектору или распечатать.</p>
           </article>
@@ -652,7 +668,7 @@
       <div class="wrap">
         <div class="footer-top rise">
           <a class="brand" href="#top"
-            ><img src="assets/logo.webp" alt="" width="44" height="44" />Инспектор 01</a
+            ><img src="assets/logo.webp" alt="" width="32" height="32" />Инспектор 01</a
           ><a class="round" href="#top" aria-label="Наверх"
             ><svg class="icon" aria-hidden="true"><use href="#arrow-up" /></svg
           ></a>
@@ -671,7 +687,6 @@
             </button>
           </div>
         </div>
-        <div class="wordmark" data-show aria-hidden="true">Инспектор 01</div>
       </div>
     </footer>
     <dialog id="demo" class="info">

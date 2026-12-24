@@ -89,6 +89,84 @@ const reveal = new IntersectionObserver(
 );
 document.querySelectorAll('[data-show]').forEach((section) => reveal.observe(section));
 
+const features = document.querySelector('#features');
+const cards = features.querySelector('.features');
+const hover = matchMedia('(hover: hover) and (pointer: fine)');
+let revealTimer;
+function showCards() {
+  clearTimeout(revealTimer);
+  features.classList.add('revealed');
+}
+features.addEventListener('pointerenter', showCards);
+features.addEventListener('focusin', showCards);
+
+// На сенсорном экране карточки появляются при прокрутке.
+// При прокрутке без движения мыши даём время на наведение.
+const cardObserver = new IntersectionObserver(
+  ([entry]) => {
+    clearTimeout(revealTimer);
+    if (!entry.isIntersecting) {
+      features.classList.remove('revealed');
+    } else if (entry.intersectionRatio >= 0.3) {
+      if (hover.matches && !features.matches(':hover')) revealTimer = setTimeout(showCards, 900);
+      else showCards();
+    }
+  },
+  { threshold: [0, 0.3] },
+);
+cardObserver.observe(cards);
+
+const film = document.querySelector('.film');
+const player = film.querySelector('.player');
+const video = film.querySelector('video');
+const playback = film.querySelector('.playback');
+const portrait = matchMedia('(orientation: portrait)');
+let manualPause = false;
+let expanded = false;
+
+function selectFilm() {
+  video.poster = portrait.matches ? 'assets/cover-mobile.jpg' : 'assets/cover.jpg';
+  video.load();
+  expanded = false;
+  scheduleScroll();
+}
+function updatePlaybackButton() {
+  playback.classList.toggle('playing', !video.paused);
+  playback.setAttribute('aria-label', video.paused ? 'Воспроизвести видео' : 'Поставить видео на паузу');
+}
+function startVideo() {
+  video.play().catch(updatePlaybackButton);
+}
+playback.addEventListener('click', () => {
+  manualPause = !video.paused;
+  if (manualPause) video.pause();
+  else startVideo();
+});
+video.addEventListener('play', updatePlaybackButton);
+video.addEventListener('pause', updatePlaybackButton);
+portrait.addEventListener('change', selectFilm);
+
+function updateFilm() {
+  const box = film.getBoundingClientRect();
+  if (box.bottom <= 0 || box.top >= innerHeight || document.hidden) {
+    if (!video.paused) video.pause();
+    expanded = false;
+    return;
+  }
+  if (reducedMotion.matches) return;
+  const progress = Math.max(0, Math.min(1, (0.25 - box.top / innerHeight) / 0.78));
+  const eased = progress * progress * (3 - 2 * progress);
+  player.style.setProperty('--open', eased);
+  if (!expanded && progress >= 0.95) {
+    expanded = true;
+    if (!manualPause && video.paused) startVideo();
+  } else if (expanded && progress < 0.85) {
+    expanded = false;
+    video.pause();
+  }
+}
+document.addEventListener('visibilitychange', updateFilm);
+
 const panels = [...document.querySelectorAll('.window, .final')];
 const main = document.querySelector('main');
 let frame = 0;
@@ -99,6 +177,7 @@ function renderScroll() {
   if (hero.inert === visible) hero.inert = !visible;
   if (visible && !hero.classList.contains('live')) hero.classList.add('live');
   if (top < -innerHeight * 0.55) hero.classList.remove('live');
+  updateFilm();
   if (reducedMotion.matches) return;
   if (visible) {
     const scroll = Math.max(0, window.scrollY);
@@ -118,5 +197,10 @@ function scheduleScroll() {
 }
 window.addEventListener('scroll', scheduleScroll, { passive: true });
 window.addEventListener('resize', scheduleScroll);
-reducedMotion.addEventListener('change', scheduleScroll);
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) video.pause();
+  expanded = false;
+  scheduleScroll();
+});
+selectFilm();
 renderScroll();
