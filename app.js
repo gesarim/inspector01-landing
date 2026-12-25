@@ -251,7 +251,7 @@ function updateFilm() {
 }
 document.addEventListener('visibilitychange', updateFilm);
 
-const panels = [...document.querySelectorAll('.window, .journal-scene, .final')];
+const panels = [...document.querySelectorAll('.window, .final')];
 const main = document.querySelector('main');
 let frame = 0;
 function renderScroll() {
