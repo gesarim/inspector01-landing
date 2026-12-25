@@ -242,7 +242,7 @@ nav button {
   transition: color 0.25s;
   white-space: nowrap;
 }
-/* Компактная навигация появляется у третьего экрана */
+/* Компактная навигация и отдельная кнопка для телефонов */
 .mini {
   position: fixed;
   z-index: 10;
@@ -320,27 +320,50 @@ nav button {
 #mini-links [aria-current] {
   color: #b72213;
 }
-.section-toggle {
+.section-toggle,
+.mobile-demo {
   display: none;
 }
-@media (max-width: 670px) {
+@media (max-width: 760px) {
   .mini {
     top: calc(10px + env(safe-area-inset-top));
-    font-size: clamp(11px, 3.2vw, 14px);
+    font-size: 14px;
     padding: 4px;
-    gap: 0;
+    gap: 4px;
   }
   .mini-logo {
-    width: 32px;
-    margin-right: 2px;
+    width: 38px;
+    margin: 0;
   }
   .mini .watch {
-    margin-left: 4px;
-    padding: 0 1em;
-    font-size: inherit;
+    display: none;
+  }
+  .mobile-demo {
+    display: flex;
+    position: fixed;
+    z-index: 9;
+    left: 50%;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    min-height: 50px;
+    width: min(206px, 61vw);
+    background: #101010;
+    color: #fff;
+    font-size: 15px;
+    transform: translateX(-50%);
+    transition:
+      opacity 0.22s,
+      transform 0.38s var(--ease),
+      visibility 0.25s;
+  }
+  .mobile-demo[inert] {
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 18px);
   }
   .section-toggle {
     display: flex;
+    height: 40px;
     justify-content: space-between;
     gap: 5px;
     padding: 0 0.8em;
@@ -1597,7 +1620,8 @@ header nav .watch {
     --copy-height: calc(322px + min(18vw, 115px));
     --hero-height: max(100svh, calc(var(--copy-height) + var(--size) * 2.22));
     height: var(--hero-height);
-    top: calc(100svh - var(--hero-height));
+    position: relative;
+    top: 0;
     min-height: 0;
     max-height: 1080px;
   }

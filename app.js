@@ -16,11 +16,15 @@ const menu = header.querySelector('.toggle');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const miniMenu = document.querySelector('.mini');
+const mobile = matchMedia('(max-width: 760px)');
+const mobileDemo = document.querySelector('.mobile-demo');
+const heroDemo = hero.querySelector('.lead .watch');
 const tabs = [...miniMenu.querySelectorAll('#mini-links a, #mini-links button')];
 const sectionToggle = miniMenu.querySelector('.section-toggle');
 const sectionLabel = sectionToggle.querySelector('span');
 const sections = ['#overview', '#guide', '#questions'].map((selector) => document.querySelector(selector));
 const finalSection = document.querySelector('.final');
+const finalDemo = finalSection.querySelector('.watch');
 let currentTab;
 
 function positionSelection() {
@@ -31,9 +35,15 @@ function positionSelection() {
 
 function updateMiniMenu() {
   const marker = innerHeight * 0.35;
-  const visible =
-    sections[0].getBoundingClientRect().top <= marker &&
-    finalSection.getBoundingClientRect().top > innerHeight * 0.16;
+  const visible = mobile.matches
+    ? header.getBoundingClientRect().bottom <= 0 && finalSection.getBoundingClientRect().top > 0
+    : sections[0].getBoundingClientRect().top <= marker &&
+      finalSection.getBoundingClientRect().top > innerHeight * 0.16;
+  const showDemo =
+    mobile.matches &&
+    heroDemo.getBoundingClientRect().bottom <= 0 &&
+    finalDemo.getBoundingClientRect().top > innerHeight;
+  if (mobileDemo.inert === showDemo) mobileDemo.inert = !showDemo;
   if (visible !== miniMenu.classList.contains('visible')) {
     if (!visible) sectionToggle.setAttribute('aria-expanded', 'false');
     miniMenu.inert = !visible;
@@ -41,11 +51,23 @@ function updateMiniMenu() {
   }
   if (!visible) return;
   const index = sections.findLastIndex((section) => section.getBoundingClientRect().top <= marker);
-  const tab = tabs[index];
+  const tab = tabs[Math.max(0, index)];
   if (tab === currentTab) return;
   currentTab?.removeAttribute('aria-current');
   currentTab = tab;
   sectionLabel.textContent = tab.textContent;
+  if (mobile.matches && !reducedMotion.matches) {
+    sectionLabel.animate(
+      [
+        { opacity: 0, transform: 'translateY(4px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      {
+        duration: 230,
+        easing: 'ease-out',
+      },
+    );
+  }
   tab.setAttribute('aria-current', 'location');
   positionSelection();
 }
