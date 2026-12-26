@@ -684,14 +684,17 @@ em {
 /* При прокрутке раскрывается сама рамка вместе с видео. */
 .film {
   height: 185svh;
+  height: calc(100dvh + 85svh);
   margin: -26svh 0 var(--section);
 }
 .cinema {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
 }
 .player {
@@ -1232,8 +1235,7 @@ dialog[open] {
   width: 100%;
   margin-top: 32px;
 }
-.lead .watch,
-header nav .watch {
+.lead .watch {
   display: none;
 }
 
@@ -1452,7 +1454,7 @@ header nav .watch {
   .toggle {
     display: flex;
     border: none;
-    background: #ffffff77;
+    background: #fff;
     width: 44px;
     height: 44px;
   }
@@ -1468,9 +1470,7 @@ header nav .watch {
     top: calc(100% + 10px);
     right: 0;
     transform: none;
-    background: #fffc;
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    background: #fff;
     border-radius: 22px;
     box-shadow: 0 14px 36px #19191920;
     max-height: none;
@@ -1482,7 +1482,12 @@ header nav .watch {
   }
   header.menu-open nav {
     display: flex;
-    animation: lift 0.4s var(--ease);
+    animation: open-menu 0.3s var(--ease);
+  }
+  @keyframes open-menu {
+    from {
+      transform: translateY(-8px);
+    }
   }
   header nav > * {
     padding: 14px 22px;
@@ -1599,10 +1604,6 @@ header nav .watch {
     display: flex;
     margin: 20px auto 0;
   }
-  header nav .watch {
-    display: flex;
-    margin-top: 8px;
-  }
   .actions {
     gap: 7px;
   }
@@ -1622,7 +1623,8 @@ header nav .watch {
     height: var(--hero-height);
     position: relative;
     top: 0;
-    min-height: 0;
+    min-height: 100vh;
+    min-height: 100svh;
     max-height: 1080px;
   }
   .hero-copy {

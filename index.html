@@ -18,37 +18,36 @@
       crossorigin
     />
     <link rel="preload" href="assets/sky.webp" as="image" />
-    <link rel="stylesheet" href="style.css?v=9" />
+    <link rel="stylesheet" href="style.css?v=10" />
     <script>
       document.documentElement.classList.add('js');
-      // Начинаем с первого экрана при обновлении, сохраняя переходы по ссылкам и кнопке «Назад».
-      if (
-        !location.hash &&
-        matchMedia('(max-width: 760px)').matches &&
-        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward'
-      ) {
+      // На телефоне браузер может восстановить прокрутку уже после загрузки страницы.
+      if (matchMedia('(max-width: 760px)').matches) {
         history.scrollRestoration = 'manual';
-        const restore = () => {
-          history.scrollRestoration = 'auto';
+        if (location.hash === '#about') {
+          history.replaceState(history.state, '', location.pathname + location.search);
+        }
+
+        let interacted = false;
+        const markInteraction = () => {
+          interacted = true;
         };
         for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
-          window.addEventListener(event, restore, { once: true, passive: true });
+          window.addEventListener(event, markInteraction, { passive: true });
         }
-        window.addEventListener(
-          'pageshow',
-          (event) => {
-            requestAnimationFrame(() => {
-              if (!event.persisted && !location.hash && history.scrollRestoration === 'manual') {
-                window.scrollTo({ top: 0, behavior: 'instant' });
-              }
-              restore();
-            });
-          },
-          { once: true },
-        );
+        const startAtTop = () => {
+          if (!interacted && (!location.hash || location.hash === '#top')) {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          }
+        };
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted) interacted = false;
+          startAtTop();
+          requestAnimationFrame(startAtTop);
+        });
       }
     </script>
-    <script defer src="app.js?v=9"></script>
+    <script defer src="app.js?v=10"></script>
   </head>
   <body id="top">
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -165,10 +164,7 @@
         >
         <nav id="nav" aria-label="Главное меню">
           <a href="#features">Возможности</a><a href="#guide">Как это работает</a
-          ><button data-open="knowledge">База знаний</button
-          ><button class="pill watch" data-open="demo">
-            <svg class="icon" aria-hidden="true"><use href="#play" /></svg>Смотреть демо
-          </button>
+          ><button data-open="knowledge">База знаний</button>
         </nav>
         <div class="actions">
           <button class="pill watch" data-open="demo">

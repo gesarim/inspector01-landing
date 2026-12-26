@@ -39,8 +39,10 @@ function updateMiniMenu() {
     ? header.getBoundingClientRect().bottom <= 0 && finalSection.getBoundingClientRect().top > 0
     : sections[0].getBoundingClientRect().top <= marker &&
       finalSection.getBoundingClientRect().top > innerHeight * 0.16;
+  const preview = mobile.matches && player.getBoundingClientRect();
   const showDemo =
     mobile.matches &&
+    (preview.top >= innerHeight || preview.bottom <= 0) &&
     heroDemo.getBoundingClientRect().bottom <= 0 &&
     finalDemo.getBoundingClientRect().top > innerHeight;
   if (mobileDemo.inert === showDemo) mobileDemo.inert = !showDemo;
