@@ -862,7 +862,7 @@ article p {
   width: 88%;
   aspect-ratio: 768/400;
   margin: 0 auto clamp(26px, 2.4vw, 48px);
-  background: url(assets/widgets.webp) no-repeat 0 16% / 200% 256%;
+  background: url(assets/widgets.webp?v=13) no-repeat 0 16% / 200% 256%;
   mask-image:
     linear-gradient(to right, transparent, black 4%, black 96%, transparent),
     linear-gradient(transparent, black 10%, black 90%, transparent);
