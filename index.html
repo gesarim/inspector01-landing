@@ -47,7 +47,7 @@
         });
       }
     </script>
-    <script defer src="app.js?v=10"></script>
+    <script defer src="app.js?v=11"></script>
   </head>
   <body id="top">
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -164,7 +164,7 @@
         >
         <nav id="nav" aria-label="Главное меню">
           <a href="#features">Возможности</a><a href="#guide">Как это работает</a
-          ><button data-open="knowledge">База знаний</button>
+          ><a href="knowledge.html">База знаний</a>
         </nav>
         <div class="actions">
           <button class="pill watch" data-open="demo">
@@ -265,7 +265,7 @@
         <span class="selection" aria-hidden="true"></span>
         <a href="#features">Возможности</a>
         <a href="#guide">Как это работает</a>
-        <button data-open="knowledge">База знаний</button>
+        <a href="knowledge.html">База знаний</a>
       </div>
       <button class="pill watch" data-open="demo">
         <svg class="icon" aria-hidden="true"><use href="#play" /></svg>Смотреть демо
@@ -743,7 +743,7 @@
           <p>Мобильная платформа для учёта огнетушителей</p>
           <nav aria-label="Навигация в подвале">
             <a href="#features">Возможности</a><a href="#guide">Как это работает</a
-            ><button data-open="knowledge">База знаний</button><a href="#questions">Частые вопросы</a>
+            ><a href="knowledge.html">База знаний</a><a href="#questions">Частые вопросы</a>
           </nav>
           <nav aria-label="Документы и поддержка">
             <button data-open="privacy">Политика конфиденциальности</button>
@@ -795,18 +795,6 @@
       <p>А пока посмотрите, как вести учёт и готовиться к проверке.</p>
       <a class="pill" data-close href="#guide"
         >Как это работает <svg class="icon" aria-hidden="true"><use href="#arrow-down" /></svg
-      ></a>
-    </dialog>
-    <dialog id="knowledge" class="info">
-      <button class="round close" aria-label="Закрыть" data-close>
-        <svg class="icon" aria-hidden="true"><use href="#x" /></svg></button
-      ><i
-        ><svg class="icon" aria-hidden="true"><use href="#book-open" /></svg
-      ></i>
-      <h2>База знаний</h2>
-      <p>Готовим инструкции по работе с приложением. Пока можно посмотреть ответы на частые вопросы.</p>
-      <a class="pill" data-close href="#questions"
-        >Частые вопросы <svg class="icon" aria-hidden="true"><use href="#arrow-down" /></svg
       ></a>
     </dialog>
     <dialog id="access" class="info">

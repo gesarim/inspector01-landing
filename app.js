@@ -2,7 +2,6 @@
 const links = {
   demo: '',
   access: '',
-  knowledge: '',
   privacy: '',
   terms: '',
   support: '',

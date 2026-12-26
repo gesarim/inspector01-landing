@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>База знаний · Инспектор 01</title>
+    <meta
+      name="description"
+      content="Инструкции по работе в Инспектор 01. Узнайте, как добавить объект, провести проверку и скачать электронный журнал."
+    />
+    <link rel="icon" href="assets/logo.webp" />
+    <link
+      rel="preload"
+      href="assets/inter-cyrillic-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="knowledge.css?v=1" />
+    <script src="topics.js?v=1" defer></script>
+    <script src="knowledge.js?v=1" defer></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol viewBox="0 0 24 24" id="i-search">
+        <path d="m21 21-4.34-4.34" />
+        <circle cx="11" cy="11" r="8" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-book-open">
+        <path d="M12 5v16" />
+        <path
+          d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"
+        />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-chevron-down"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol viewBox="0 0 24 24" id="i-building-2">
+        <path d="M10 12h4" />
+        <path d="M10 8h4" />
+        <path d="M14 21v-3a2 2 0 0 0-4 0v3" />
+        <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" />
+        <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-hard-hat">
+        <path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" />
+        <path d="M14 6a6 6 0 0 1 6 6v3" />
+        <path d="M4 15v-3a6 6 0 0 1 6-6" />
+        <rect x="2" y="15" width="20" height="4" rx="1" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-shield-check">
+        <path
+          d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+        />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-user-round">
+        <circle cx="12" cy="8" r="5" />
+        <path d="M20 21a8 8 0 0 0-16 0" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-users-round">
+        <path d="M18 21a8 8 0 0 0-16 0" />
+        <circle cx="10" cy="8" r="5" />
+        <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-headphones">
+        <path
+          d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
+        />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-arrow-left">
+        <path d="m12 19-7-7 7-7" />
+        <path d="M19 12H5" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-arrow-right">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-x">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-menu">
+        <path d="M4 5h16" />
+        <path d="M4 12h16" />
+        <path d="M4 19h16" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-video">
+        <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
+        <rect x="2" y="6" width="14" height="12" rx="2" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="i-arrow-up-right">
+        <path d="M7 7h10v10" />
+        <path d="M7 17 17 7" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="./"
+          ><img width="34" height="34" src="assets/logo.webp" alt="" />Инспектор 01</a
+        >
+        <div class="search" role="search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg
+          ><input
+            type="search"
+            id="query"
+            placeholder="Поиск по базе знаний"
+            aria-label="Поиск по базе знаний"
+            autocomplete="off"
+            aria-controls="matches"
+            aria-expanded="false"
+            aria-autocomplete="list"
+            role="combobox"
+            maxlength="160"
+            spellcheck="false"
+          />
+          <kbd>Ctrl K</kbd>
+          <button class="erase" aria-label="Очистить поиск" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+          </button>
+          <div id="matches" role="listbox" aria-label="Найденные инструкции" hidden></div>
+        </div>
+        <a class="home-link" href="./"
+          >На главную <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg
+        ></a>
+        <button id="toggle" aria-expanded="false" aria-controls="navigation" aria-label="Разделы базы знаний">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg
+          ><svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
+      </div>
+    </header>
+    <div id="shade" hidden></div>
+    <div class="wrap columns">
+      <aside id="navigation">
+        <h2>База знаний</h2>
+        <nav aria-label="Разделы"></nav>
+      </aside>
+      <main id="article">
+        <div class="context">
+          <button id="mobile-nav">
+            База знаний <svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg></button
+          ><span id="section-name"></span>
+        </div>
+        <h1 tabindex="-1">С чего начать</h1>
+        <div class="movie" role="img" aria-label="Видеоинструкция появится позже">
+          <div class="movie-label">
+            <svg class="icon" aria-hidden="true"><use href="#i-video" /></svg><strong>Видеоинструкция</strong
+            ><span>Скоро появится</span>
+          </div>
+          <div class="phone" aria-hidden="true">
+            <img src="assets/home.webp" width="786" height="1704" alt="" />
+          </div>
+        </div>
+        <div id="copy"><noscript>Включите JavaScript, чтобы открыть инструкции и поиск.</noscript></div>
+        <div id="pager"></div>
+      </main>
+    </div>
+    <button id="support" aria-label="Техническая поддержка">
+      <svg class="icon" aria-hidden="true"><use href="#i-headphones" /></svg
+      ><span>Техническая поддержка</span>
+    </button>
+    <dialog id="contact" aria-labelledby="dialog-title">
+      <form method="dialog">
+        <button aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
+      </form>
+      <svg class="icon" aria-hidden="true"><use href="#i-headphones" /></svg>
+      <h2 id="dialog-title">Техническая поддержка</h2>
+      <p>Контакты поддержки появятся позже. Пока можно найти инструкцию в базе знаний.</p>
+      <button id="find">Перейти к поиску</button>
+    </dialog>
+  </body>
+</html>
