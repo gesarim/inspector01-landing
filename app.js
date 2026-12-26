@@ -232,7 +232,7 @@ let manualPause = false;
 let expanded = false;
 
 function selectFilm() {
-  video.poster = portrait.matches ? 'assets/cover-mobile.jpg' : 'assets/cover.jpg';
+  video.poster = portrait.matches ? 'assets/cover-mobile.jpg?v=12' : 'assets/cover.jpg?v=12';
   video.load();
   expanded = false;
   scheduleScroll();
